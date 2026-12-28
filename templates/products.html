@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Products</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>MINISO</h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/cart">My Cart</a>
+    </nav>
+</header>
+
+<h2 class="heading">Explore Our Products</h2>
+
+<form action="/products" method="GET" class="search">
+    <input type="text" name="search" placeholder="Search products...">
+    <button type="submit">Search</button>
+</form>
+
+<div class="products">
+{% for p in products %}
+    <div class="product-card">
+        <img src="{{ p.image }}" alt="{{ p.name }}">
+        <h3>{{ p.name }}</h3>
+        <p>{{ p.category }}</p>
+        <p>₹{{ p.price }}</p>
+        <a href="/add_to_cart/{{ p.id }}" class="btn">Add to Cart</a>
+    </div>
+{% else %}
+    <p>No products found.</p>
+{% endfor %}
+</div>
+
+</body>
+</html>
